@@ -1,0 +1,43 @@
+export default function Portfolio() {
+  return (
+    <main className="bg-slate-950 text-slate-100 min-h-screen p-8 md:p-24">
+      {/* Header Section */}
+      <header className="max-w-4xl mx-auto border-b border-slate-800 pb-12">
+        <h1 className="text-5xl font-bold tracking-tight text-blue-400">JITHU SREEKUMAR</h1>
+        <p className="text-xl text-slate-400 mt-2">Senior Technical Program Manager | Agile Delivery Lead</p>
+        <div className="flex gap-4 mt-6 text-sm">
+          <span>Coimbatore, IN</span>
+          <a href="mailto:sjithu2255@gmail.com" className="text-blue-300">sjithu2255@gmail.com</a>
+          <a href="https://www.linkedin.com/in/jithus" className="text-blue-300">LinkedIn</a>
+        </div>
+      </header>
+
+      {/* Experience Section - Example Component */}
+      <section className="max-w-4xl mx-auto mt-12">
+        <h2 className="text-2xl font-semibold mb-6 text-slate-200">Professional Impact</h2>
+        <div className="space-y-8 border-l-2 border-blue-900 pl-6">
+          <ExperienceItem 
+            title="Senior TPM" 
+            company="Cloudside Technologies" 
+            period="2025 - Present"
+            points={["Led Agentic AI architecture delivery", "Improved decision turnaround by 20%"]}
+          />
+          {/* Add other experiences here */}
+        </div>
+      </section>
+    </main>
+  );
+}
+
+function ExperienceItem({ title, company, period, points }) {
+  return (
+    <div className="relative">
+      <div className="absolute -left-[33px] top-1 w-4 h-4 bg-blue-500 rounded-full" />
+      <h3 className="font-bold text-lg">{title} | {company}</h3>
+      <p className="text-sm text-slate-500">{period}</p>
+      <ul className="list-disc list-outside ml-4 mt-2 text-slate-300">
+        {points.map((p, i) => <li key={i}>{p}</li>)}
+      </ul>
+    </div>
+  );
+}
